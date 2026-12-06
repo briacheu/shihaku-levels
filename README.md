@@ -1,16 +1,27 @@
-# Shikaku levels
+# Puzzle Box levels
 
-Online puzzle list for the [Shikaku Android app](https://github.com/briacheu/game-shikaku). The app downloads `levels.json` when it has an internet connection, so new puzzles appear without installing a new APK.
+Online puzzle lists for the [Puzzle Box Android app](https://github.com/briacheu/game-shikaku). The app downloads these files when it has an internet connection, so new puzzles appear without installing a new APK.
 
-## Rules for editing `levels.json`
+| File | Game |
+|---|---|
+| `levels.json` | Shikaku |
+| `bridges.json` | Bridges |
+
+## Rules for editing
 
 - Never change or reuse an existing puzzle `id`: saved progress is stored by id.
 - Increase `version` with every change; the app only uses a file with a higher version than the one it has.
-- Only add puzzles made and checked by the tools in the app repo:
+- Only add puzzles made and checked by the tools in the app repo (the game is picked from the file name):
   ```bash
+  # Shikaku
   python3 generator/levels.py add ../shihaku-levels/levels.json --tier 4 --count 12
   python3 generator/levels.py new-tier ../shihaku-levels/levels.json --name Grandmaster --sizes 10x16,10x17 --max-area 18
   python3 tests/test_puzzles.py ../shihaku-levels/levels.json
+
+  # Bridges
+  python3 generator/levels.py add ../shihaku-levels/bridges.json --tier 4 --count 12
+  python3 generator/levels.py new-tier ../shihaku-levels/bridges.json --name Grandmaster --sizes 10x14,10x15 --islands 35-42
+  python3 tests/test_bridges.py ../shihaku-levels/bridges.json
   ```
 
 The app checks every downloaded file and ignores one that is broken, so a mistake here never breaks the app. Phones pick up a pushed change within about 5 minutes.
