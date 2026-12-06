@@ -7,6 +7,7 @@ Online puzzle lists for the [Puzzle Box Android app](https://github.com/briacheu
 | `levels.json` | Shikaku |
 | `bridges.json` | Bridges |
 | `cryptic.json` | Cryptic |
+| `connect.json` | Connect |
 
 ## Rules for editing
 
@@ -23,6 +24,11 @@ Online puzzle lists for the [Puzzle Box Android app](https://github.com/briacheu
   python3 generator/levels.py add ../shihaku-levels/bridges.json --tier 4 --count 12
   python3 generator/levels.py new-tier ../shihaku-levels/bridges.json --name Grandmaster --sizes 10x14,10x15 --islands 35-42
   python3 tests/test_bridges.py ../shihaku-levels/bridges.json
+
+  # Connect
+  python3 generator/levels.py add ../shihaku-levels/connect.json --tier 4 --count 12
+  python3 generator/levels.py new-tier ../shihaku-levels/connect.json --name Grandmaster --sizes 11x11 --pairs 10-13
+  python3 tests/test_connect.py ../shihaku-levels/connect.json
 
   # Cryptic: write new clues at the end of generator/cryptic_bank.py, then
   python3 generator/generate_cryptic.py --update ../shihaku-levels/cryptic.json --minis 1
