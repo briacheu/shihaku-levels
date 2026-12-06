@@ -8,6 +8,8 @@ Online puzzle lists for the [Puzzle Box Android app](https://github.com/briacheu
 | `bridges.json` | Bridges |
 | `cryptic.json` | Cryptic |
 | `connect.json` | Connect |
+| `sudoku.json` | Sudoku |
+| `merge.json` | Merge |
 
 ## Rules for editing
 
@@ -29,6 +31,14 @@ Online puzzle lists for the [Puzzle Box Android app](https://github.com/briacheu
   python3 generator/levels.py add ../shihaku-levels/connect.json --tier 4 --count 12
   python3 generator/levels.py new-tier ../shihaku-levels/connect.json --name Grandmaster --sizes 11x11 --pairs 10-13
   python3 tests/test_connect.py ../shihaku-levels/connect.json
+
+  # Sudoku (tiers 1-6: Beginner .. Master)
+  python3 generator/generate_sudoku.py --add ../shihaku-levels/sudoku.json --tier 4 --count 12
+  python3 tests/test_sudoku.py ../shihaku-levels/sudoku.json
+
+  # Merge (tiers 1-7: each tier has a fixed board size and goal tile)
+  node generator/generate_merge.mjs --add ../shihaku-levels/merge.json --tier 7 --count 6
+  node generator/generate_merge.mjs --check ../shihaku-levels/merge.json
 
   # Cryptic: write new clues at the end of generator/cryptic_bank.py, then
   python3 generator/generate_cryptic.py --update ../shihaku-levels/cryptic.json --minis 1
